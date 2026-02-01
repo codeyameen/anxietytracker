@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Student Query</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="student-body">
+
+<div class="main-container">
+  <div class="card">
+    <h2>Anonymous Query System</h2>
+    <div class="subtitle">St. Philomena's College</div>
+
+    <label>Department</label>
+    <select id="department">
+      <option>BCA</option>
+      <option>BBA</option>
+      <option>BCom</option>
+      <option>BSC</option>
+      <option>OTHERS</option>
+    </select>
+
+    <label>Year & Semester</label>
+    <select id="year">
+      <option>1st Year - Sem 1</option>
+      <option>1st Year - Sem 2</option>
+      <option>2nd Year - Sem 3</option>
+      <option>2nd Year - Sem 4</option>
+      <option>3rd Year - Sem 5</option>
+      <option>3rd Year - Sem 6</option>
+    </select>
+
+    <label>Section</label>
+    <select id="section">
+      <option>A</option>
+      <option>B</option>
+      <option>C</option>
+    </select>
+
+    <label>Your Query</label>
+    <textarea id="query" placeholder="Type your academic doubt here..."></textarea>
+
+    <a href="graph.html" class="graph-link">📊 Go to Stress Page</a>
+
+    <button onclick="submitQuery()">Submit Query</button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDqYGleRg4UtrF2r0aFNoeQpbfveOpHWOs",
+  authDomain: "academic-query-system.firebaseapp.com",
+  projectId: "academic-query-system",
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+function submitQuery() {
+  const department = department.value;
+  const year = year.value;
+  const section = section.value;
+  const query = document.getElementById("query").value;
+
+  if (!query) {
+    alert("Please enter your query");
+    return;
+  }
+
+  db.collection("queries").add({
+    department,
+    year,
+    section,
+    query,
+    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+  }).then(() => {
+    alert("Query submitted successfully");
+    document.getElementById("query").value = "";
+  });
+}
+</script>
+
+</body>
+</html>
